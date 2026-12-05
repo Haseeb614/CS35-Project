@@ -26,30 +26,26 @@ TOP5_CANONICAL:
 45000
 
 ##############################################################################
-# SECTION 2: BFS-reachable set from paper id=40
-# ("Chain-of-Thought Prompting Elicits Reasoning in LLMs", 2022)
+# SECTION 2: BFS-reachable set from paper id=26
+# ("Graph Neural Networks: A Review of Methods", 2019)
 # edges.csv (directed): source cites target
-#   40 -> 1, 40 -> 2
-#   2 -> 1
-# BFS from id=40 (papers reachable by following citation edges forward):
-#   Start: {40}
-#   From 40: reach 1, 2
-#   From 1: no outgoing edges in edges.csv
-#   From 2: reach 1 (already visited)
-# Reachable (excluding start): 1, 2
+# Hops from 26:
+#   1 hop : 2 5
+#   2 hops: 1 3 8 9 18
+#   3 hops: 10 15
+# Reachable (excluding start): 1,2,3,5,8,9,10,15,18
 ##############################################################################
-BFS_FROM_40:
-reachable_count=2
-ids=1,2
+BFS_FROM_26:
+reachable_count=9
+ids=1,2,3,5,8,9,10,15,18
 
 ##############################################################################
-# SECTION 3: DFS order from paper id=40
-# Same graph as BFS. DFS visits (stack/recursion order may vary, set matters):
-# Reachable from 40: {1, 2}
+# SECTION 3: DFS reachable set from paper id=26
+# Same graph as BFS. DFS visit order may vary, the set matters.
 ##############################################################################
-DFS_FROM_40:
-reachable_count=2
-ids=1,2
+DFS_FROM_26:
+reachable_count=9
+ids=1,2,3,5,8,9,10,15,18
 
 ##############################################################################
 # SECTION 4: Cyclic graph (data/cyclic.csv)
