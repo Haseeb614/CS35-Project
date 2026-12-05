@@ -1,42 +1,42 @@
-# Prerequisites
-*.d
-
-# Compiled Object files
-*.slo
-*.lo
+# Compiled object files
 *.o
 *.obj
+*.slo
+*.lo
 
-# Precompiled Headers
+# Precompiled headers
 *.gch
 *.pch
+
+# Dependency files
+*.d
 
 # Linker files
 *.ilk
 
-# Debugger Files
-*.pdb
-
-# Compiled Dynamic libraries
+# Compiled libraries
 *.so
+*.so.*
 *.dylib
 *.dll
-*.so.*
-
-# Fortran module files
-*.mod
-*.smod
-
-# Compiled Static libraries
-*.lai
-*.la
 *.a
 *.lib
+*.lai
+*.la
 
 # Executables
 *.exe
 *.out
 *.app
+
+# Our built programs (see Makefile)
+main
+main_asan
+test_run
+
+# Debug information files
+*.dwo
+*.pdb
 
 # Build directories
 build/
@@ -47,7 +47,6 @@ build-*/
 CMakeFiles/
 CMakeCache.txt
 cmake_install.cmake
-Makefile
 install_manifest.txt
 compile_commands.json
 
@@ -60,15 +59,12 @@ compile_commands.json
 # vcpkg
 vcpkg_installed/
 
-# debug information files
-*.dwo
-
-# test output & cache
+# Test output and cache
 Testing/
 .cache/
+tmp_empty.csv
 
-data/gen_*
-
+# Generated datasets (tools/gen_data)
 data/gen_*
 
 # Local task tracking
