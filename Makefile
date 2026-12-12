@@ -1,5 +1,5 @@
 CXX   = g++
-FLAGS = -Wall
+FLAGS = -Wall -I src -I tests
 ASAN  = -fsanitize=address,undefined -g
 LIB   = $(filter-out src/main.cpp, $(wildcard src/*.cpp))
 TESTS = $(wildcard tests/test_*.cpp)

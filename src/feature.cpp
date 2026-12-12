@@ -1,4 +1,5 @@
 #include "feature.h"
+#include <iostream>
 #include <new>
 
 namespace {
@@ -160,4 +161,46 @@ void mergeSort(PaperNode** arr, PaperNode** tmp, int left, int right) {
   mergeSort(arr, tmp, left, mid);
   mergeSort(arr, tmp, mid + 1, right);
   merge(arr, tmp, left, mid, right);
+}
+
+// Week 12: topK
+// Builds a temporary heap from list (so the list itself is not modified),
+// extracts up to k maximums, and prints them.
+void topK(PaperList* list, int k) {
+  if (!list || k <= 0) {
+    std::cout << "topK: nothing to show." << std::endl;
+    return;
+  }
+
+  int n = list_size(list);
+  if (n == 0) {
+    std::cout << "topK: list is empty." << std::endl;
+    return;
+  }
+
+  if (k > n) k = n;
+
+  PaperHeap* heap = buildHeapFromList(list);
+  if (!heap) {
+    std::cerr << "topK: heap allocation failed." << std::endl;
+    return;
+  }
+
+  std::cout << "Top-" << k << " papers by citation count:" << std::endl;
+  for (int rank = 1; rank <= k; ++rank) {
+    PaperNode* node = extractMax(heap);
+    if (!node) break;
+    std::cout << "  " << rank << ". [id=" << node->data.id << "] \""
+              << node->data.title << "\" (" << node->data.year
+              << ") - " << node->data.citation_count << " citations" << std::endl;
+  }
+
+  heapFree(heap);
+}
+
+// Week 13: runFeature
+// Called by main.cpp with the already-loaded shared list.
+void runFeature(PaperList* list) {
+  std::cout << "\n=== Component C: Smart Feature (Ranking by Citations) ===" << std::endl;
+  topK(list, 5);
 }

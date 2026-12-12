@@ -1,37 +1,41 @@
 id,title,year,citations
-1,Introduction to Algorithm Analysis,2000,410
-2,Balanced Search Trees Revisited,2000,355
-3,Hash Table Design Principles,2001,390
-4,Linked List Memory Models,2001,150
-5,Graph Traversal Fundamentals,2002,375
-6,Priority Queues in Practice,2003,300
-7,External Sorting Methods,2003,220
-8,Shortest Path Heuristics,2004,340
-9,Amortized Analysis Techniques,2005,265
-10,Dynamic Array Growth Policies,2005,140
-11,Open Addressing Probing Schemes,2006,200
-12,Cache Aware Data Layouts,2007,185
-13,Heap Construction Bounds,2008,230
-14,Scalable Graph Storage,2008,175
-15,Bibliometric Ranking Models,2009,160
-16,Citation Count Distributions,2010,245
-17,Parallel Breadth First Search,2011,210
-18,Memory Pool Allocators,2011,95
-19,Randomized Hashing Families,2012,135
-20,Topological Ordering Applications,2013,120
-21,Citation Graph Sampling,2014,110
-22,Lock Free Queues,2014,70
-23,Community Detection in Networks,2015,155
-24,Top K Query Processing,2016,100
-25,Incremental Shortest Paths,2016,85
-26,Stack Based Traversal Methods,2017,60
-27,Duplicate Detection at Scale,2018,75
-28,Data Validation Pipelines,2019,50
-29,Hash Index Benchmarks,2020,45
-30,Graph Reachability Indexes,2020,55
-31,Teaching Data Structures Online,2021,20
-32,Heap versus Sort Tradeoffs,2022,30
-33,Cycle Detection in Citation Data,2022,15
-34,Visualizing Research Networks,2023,0
-35,Student Friendly Algorithm Labs,2024,0
-36,Revisiting Weighted Citation Paths,2024,0
+1,Attention Is All You Need,2017,45000
+2,BERT: Pre-training of Deep Bidirectional Transformers,2018,38000
+3,ImageNet Classification with Deep CNNs,2012,80000
+4,Generative Adversarial Networks,2014,52000
+5,Deep Residual Learning for Image Recognition,2016,70000
+6,Playing Atari with Deep Reinforcement Learning,2013,12000
+7,Dropout: A Simple Way to Prevent Neural Networks from Overfitting,2014,30000
+8,Adam: A Method for Stochastic Optimization,2015,55000
+9,Batch Normalization: Accelerating Deep Network Training,2015,32000
+10,Long Short-Term Memory,1997,25000
+11,Word2Vec: Efficient Estimation of Word Representations,2013,18000
+12,GloVe: Global Vectors for Word Representation,2014,16000
+13,Neural Machine Translation by Jointly Learning to Align and Translate,2015,20000
+14,Sequence to Sequence Learning with Neural Networks,2014,15000
+15,VGGNet: Very Deep Convolutional Networks,2014,22000
+16,Inception-v3: Rethinking the Inception Architecture,2016,11000
+17,YOLO: You Only Look Once Real-Time Object Detection,2016,14000
+18,Faster R-CNN: Towards Real-Time Object Detection,2015,19000
+19,U-Net: Convolutional Networks for Biomedical Image Segmentation,2015,28000
+20,GPT-3: Language Models are Few-Shot Learners,2020,9000
+21,CLIP: Learning Transferable Visual Models,2021,8000
+22,ViT: An Image is Worth 16x16 Words,2020,13000
+23,Diffusion Models Beat GANs on Image Synthesis,2021,4500
+24,DALL-E: Zero-Shot Text-to-Image Generation,2021,3200
+25,AlphaFold: Improved Protein Structure Prediction,2021,6000
+26,Graph Neural Networks: A Review of Methods,2019,7000
+27,Variational Autoencoders,2013,10000
+28,Proximal Policy Optimization Algorithms,2017,8500
+29,Soft Actor-Critic for Off-Policy Learning,2018,5500
+30,Neural Ordinary Differential Equations,2018,3000
+31,ELECTRA: Pre-training Text Encoders as Discriminators,2020,2800
+32,T5: Exploring the Limits of Transfer Learning,2019,9500
+33,XLNet: Generalized Autoregressive Pre-training,2019,4100
+34,RoBERTa: A Robustly Optimized BERT Pretraining Approach,2019,5200
+35,DeBERTa: Decoding-enhanced BERT with Disentangled Attention,2020,1200
+36,ALBERT: A Lite BERT for Self-supervised Learning,2019,3700
+37,SpanBERT: Improving Pre-training by Representing Spans,2019,900
+38,Zero-shot Learning of Text-to-Graph,2022,150
+39,Benchmarking Large Language Models in Medicine,2023,80
+40,Chain-of-Thought Prompting Elicits Reasoning in LLMs,2022,2100
