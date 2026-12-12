@@ -73,6 +73,23 @@ PaperNode* hashFind(const HashTable* table, int id) {
   return nullptr;
 }
 
+int buildIndex(HashTable* table, PaperList* list) {
+  if (table == nullptr || table->buckets == nullptr || table->capacity <= 0 ||
+      list == nullptr) {
+    return 0;
+  }
+
+  int inserted = 0;
+  PaperNode* curr = list_head(list);
+  while (curr != nullptr) {
+    if (hashInsert(table, curr->data.id, curr)) {
+      inserted++;
+    }
+    curr = curr->next;
+  }
+  return inserted;
+}
+
 void hashFree(HashTable* table) {
   if (table == nullptr) {
     return;

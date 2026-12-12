@@ -30,6 +30,11 @@ bool hashInsert(HashTable* table, int id, PaperNode* paperNode);
 // Returns the PaperNode pointer if found, or nullptr if not found.
 PaperNode* hashFind(const HashTable* table, int id);
 
+// Loops over all nodes in list and inserts their PaperNode* pointers into table.
+// Assumes table has already been initialized with hashInit.
+// Returns the number of entries inserted.
+int buildIndex(HashTable* table, PaperList* list);
+
 // Frees all HashNodes and the buckets array, resetting the table. Safe on nullptr.
 void hashFree(HashTable* table);
 
