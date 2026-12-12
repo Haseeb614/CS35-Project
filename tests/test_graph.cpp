@@ -82,6 +82,29 @@ void testFreeWithItemsLeft() {
     CHECK(isEmpty(s), "stack: empty after stackFree");
 }
 
+// Many items: order must hold for a bigger size, and asan checks the memory.
+void testManyItems() {
+    Queue q;
+    queueInit(q);
+    Stack s;
+    stackInit(s);
+    for (int i = 0; i < 1000; i++) {
+        enqueue(q, i);
+        push(s, i);
+    }
+    bool queueOk = true;
+    bool stackOk = true;
+    for (int i = 0; i < 1000; i++) {
+        if (dequeue(q) != i) queueOk = false;
+        if (pop(s) != 999 - i) stackOk = false;
+    }
+    CHECK(queueOk, "queue: 1000 items come out in order");
+    CHECK(stackOk, "stack: 1000 items come out in reverse order");
+    CHECK(isEmpty(q) && isEmpty(s), "queue and stack empty after 1000 items");
+    queueFree(q);
+    stackFree(s);
+}
+
 int main() {
     testQueueOrder();
     testStackOrder();
@@ -89,5 +112,6 @@ int main() {
     testStackEmpty();
     testQueueReuse();
     testFreeWithItemsLeft();
+    testManyItems();
     return 0;
 }
