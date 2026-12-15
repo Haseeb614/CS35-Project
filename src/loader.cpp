@@ -51,10 +51,12 @@ int loadRecords(const char* filePath, PaperList* list) {
         std::stringstream ss(line);
         std::string idStr, title, yearStr, citStr;
 
+        std::string extra;
         if (!std::getline(ss, idStr, ',')   ||
             !std::getline(ss, title, ',')   ||
             !std::getline(ss, yearStr, ',') ||
-            !std::getline(ss, citStr, ',')) {
+            !std::getline(ss, citStr, ',')  ||
+            std::getline(ss, extra, ',')) {
             std::cout << "Warning: malformed line skipped: " << line << std::endl;
             continue;
         }
@@ -66,11 +68,21 @@ int loadRecords(const char* filePath, PaperList* list) {
 
         int id = 0, year = 0, citations = 0;
         try {
-            id        = std::stoi(idStr);
-            year      = std::stoi(yearStr);
-            citations = std::stoi(citStr);
+            std::size_t p1 = 0, p2 = 0, p3 = 0;
+            id        = std::stoi(idStr, &p1);
+            year      = std::stoi(yearStr, &p2);
+            citations = std::stoi(citStr, &p3);
+            if (p1 != idStr.size() || p2 != yearStr.size() || p3 != citStr.size()) {
+                std::cout << "Warning: non-numeric field, line skipped: " << line << std::endl;
+                continue;
+            }
         } catch (...) {
             std::cout << "Warning: non-numeric field, line skipped: " << line << std::endl;
+            continue;
+        }
+
+        if (id <= 0 || citations < 0) {
+            std::cout << "Warning: invalid id or citations, line skipped: " << line << std::endl;
             continue;
         }
 
@@ -80,7 +92,7 @@ int loadRecords(const char* filePath, PaperList* list) {
             continue;
         }
 
-        Paper p;
+        Paper p{};
         p.id             = id;
         p.year           = year;
         p.citation_count = citations;
