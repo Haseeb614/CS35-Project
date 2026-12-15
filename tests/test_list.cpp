@@ -113,7 +113,7 @@ int main() {
   assert(list_insert_front(list, make_paper(7, "Reuse", 2024, 0)));
   assert(list_size(list) == 1);
 
-  // null-safe helpers
+  // null-safe helpers and toPointerArray
   list_destroy(nullptr);
   list_clear(nullptr);
   assert(list_size(nullptr) == 0);
@@ -121,6 +121,19 @@ int main() {
   assert(list_remove(nullptr, 1) == false);
   assert(list_head(nullptr) == nullptr);
   assert(list_insert_front(nullptr, make_paper(1, "x", 1, 0)) == false);
+
+  int arrN = -1;
+  assert(toPointerArray(nullptr, arrN) == nullptr && arrN == 0);
+  list_clear(list);
+  assert(toPointerArray(list, arrN) == nullptr && arrN == 0);
+
+  list_insert_front(list, make_paper(10, "Ten", 2020, 10));
+  list_insert_front(list, make_paper(20, "Twenty", 2021, 20));
+  PaperNode** ptrs = toPointerArray(list, arrN);
+  assert(ptrs != nullptr && arrN == 2);
+  assert(ptrs[0]->data.id == 20 && ptrs[1]->data.id == 10);
+  assert(ptrs[0] == list_find(list, 20) && ptrs[1] == list_find(list, 10));
+  delete[] ptrs;
 
   list_destroy(list);
 

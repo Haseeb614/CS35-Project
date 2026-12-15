@@ -120,3 +120,22 @@ void list_foreach(PaperList* list, void (*fn)(Paper&, void*), void* ctx) {
     fn(cur->data, ctx);
   }
 }
+
+PaperNode** toPointerArray(PaperList* list, int& n) {
+  n = list_size(list);
+  if (n <= 0) {
+    n = 0;
+    return nullptr;
+  }
+  PaperNode** arr = new (std::nothrow) PaperNode*[n];
+  if (arr == nullptr) {
+    n = 0;
+    return nullptr;
+  }
+  PaperNode* cur = list->head;
+  for (int i = 0; i < n && cur != nullptr; i++) {
+    arr[i] = cur;
+    cur = cur->next;
+  }
+  return arr;
+}

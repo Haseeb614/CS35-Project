@@ -45,4 +45,8 @@ PaperNode* list_head(PaperList* list);
 // Calls fn(paper, ctx) for each paper from head to tail. No-op if list or fn is null.
 void list_foreach(PaperList* list, void (*fn)(Paper&, void*), void* ctx);
 
+// Allocates a PaperNode* array of size n (head to tail) using new[].
+// Caller must free the returned array with delete[]. Returns nullptr if empty/null.
+PaperNode** toPointerArray(PaperList* list, int& n);
+
 #endif  // LIST_H
