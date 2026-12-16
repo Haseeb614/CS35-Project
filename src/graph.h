@@ -1,42 +1,56 @@
 #ifndef GRAPH_H
 #define GRAPH_H
 
-#include "list.h"   // A's LinkedList and ListNode
+#include "hash.h"
+#include "list.h"
 
-// One entry in a paper's "who I cite" list.
+// One entry in a paper's "who I cite" adjacency list.
 struct AdjNode {
-    int to;          // index (not id) of the cited paper
-    int weight;      // 1-10
-    AdjNode* next;
+  int to;       // graph node index (0 .. g.n - 1)
+  int weight;   // citation relevance weight (1 - 10)
+  AdjNode* next;
 };
 
-// adj[i] is the start of paper i's list of cited papers.
-// ids[i] is the paper id stored at index i (needed to print results).
+// Directed weighted graph over the shared PaperList.
+// adj[i] is the adjacency list for paper index i; ids[i] stores its paper id.
 struct Graph {
-    int n;
-    AdjNode** adj;
-    int* ids;
+  int n;
+  AdjNode** adj;
+  int* ids;
 };
 
-// Add a directed edge from index 'from' to index 'to'.
-// Appends at the END of the list, so neighbours stay in file order.
+// Adds a directed edge from index 'from' to index 'to' (appends at tail to
+// preserve CSV row order). Safe no-op on invalid indices or null adj.
 void addEdge(Graph& g, int from, int to, int weight);
 
-// Index of the paper with this id, or -1 if it is not in the graph.
-// Linear scan for now; switch to B's hashFind once the hash is merged.
+// Linearly resolves paper id -> graph index, or -1 if not found.
 int idToIndex(const Graph& g, int id);
 
-// Build the graph: one node per record in the list, one directed edge per
-// valid row of the edges file. Invalid edges are skipped and reported.
-Graph buildGraph(LinkedList& list, const char* edgesFile);
+// Builds the directed graph from PaperList and edges CSV.
+// Uses HashTable* index (when provided) for O(1) endpoint validation and
+// O(V + E) graph construction; falls back to edgeIsValid if index is nullptr.
+Graph buildGraph(PaperList* list, const char* edgesFile,
+                 const HashTable* index = nullptr);
 
-// Total number of edges stored in the graph.
+// Breadth-First Search from startId using Queue and bool* visited (cycle-safe).
+// Optionally fills outVisitedOrder (up to maxOut) and prints reachable papers.
+// Returns total visited count (including startId), or 0 if startId not found.
+int bfs(const Graph& g, int startId, int* outVisitedOrder = nullptr,
+        int maxOut = 0, bool printResult = true);
+
+// Depth-First Search (preorder) from startId using bool* visited (cycle-safe).
+// Optionally fills outVisitedOrder (up to maxOut) and prints reachable papers.
+// Returns total visited count (including startId), or 0 if startId not found.
+int dfs(const Graph& g, int startId, int* outVisitedOrder = nullptr,
+        int maxOut = 0, bool printResult = true);
+
+// Total number of directed edges in the graph.
 int countEdges(const Graph& g);
 
-// Print every paper and the papers it cites (for debugging).
+// Prints every paper id and its outgoing cited papers.
 void printGraph(const Graph& g);
 
-// Free all memory used by the graph.
+// Frees all adjacency nodes, adj array, and ids array, resetting g.
 void freeGraph(Graph& g);
 
-#endif
+#endif  // GRAPH_H
