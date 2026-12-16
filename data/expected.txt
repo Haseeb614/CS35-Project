@@ -1,39 +1,51 @@
-# expected.txt - hand-computed answers for data/records.csv and data/edges.csv
-# Dataset frozen: 36 papers, 79 edges. Edge direction: source cites target.
-# ORDER RULE: when a paper cites several papers, neighbours are visited in the
-# order their rows appear in the edges file (addEdge must append at the END
-# of the adjacency list, not the front).
+# Expected Results - CS35 Citation Network Project
+# Hand-computed from data/records.csv (40 papers) and data/edges.csv (47 edges)
+# plus the cyclic test dataset (data/cyclic_records.csv + data/cyclic.csv).
 
-## BFS from paper 30 (Graph Reachability Indexes)
-Reachable set (13 papers, start excluded): 1 2 3 5 6 7 8 9 13 14 17 20 25
-Hops from 30:
-  1 hop : 8 20 25
-  2 hops: 3 5 6 13 14 17
-  3 hops: 1 2 9
-  4 hops: 7
-Not reachable: 4 10 11 12 15 16 18 19 21 22 23 24 26 27 28 29 31 32 33 34 35 36
+##############################################################################
+# SECTION 1: Top-5 papers by citation_count (data/records.csv)
+##############################################################################
+TOP5_BY_CITATIONS:
+rank=1 id=3  title="ImageNet Classification with Deep CNNs"           citations=80000
+rank=2 id=5  title="Deep Residual Learning for Image Recognition"     citations=70000
+rank=3 id=8  title="Adam: A Method for Stochastic Optimization"       citations=55000
+rank=4 id=4  title="Generative Adversarial Networks"                  citations=52000
+rank=5 id=1  title="Attention Is All You Need"                        citations=45000
 
-## Top-5 by citations
-1. id 1  (410)  Introduction to Algorithm Analysis
-2. id 3  (390)  Hash Table Design Principles
-3. id 5  (375)  Graph Traversal Fundamentals
-4. id 2  (355)  Balanced Search Trees Revisited
-5. id 8  (340)  Shortest Path Heuristics
+TOP5_CANONICAL:
+80000
+70000
+55000
+52000
+45000
 
-## DFS from paper 30 (recursive, preorder, neighbours in file order)
-Visit order: 30 20 5 1 2 3 17 8 6 14 13 9 7 25
-(Same 13 papers as the BFS reachable set plus the start 30.)
-Note: a DFS that uses an explicit stack must push a paper's neighbours in
-REVERSE file order to get this same order.
+##############################################################################
+# SECTION 2: BFS-reachable set from paper id=26
+# ("Graph Neural Networks: A Review of Methods", 2019)
+# Hops from 26:
+#   1 hop : 5 2
+#   2 hops: 3 8 9 18 1
+#   3 hops: 10 15
+# Reachable (9 papers, start excluded): 1,2,3,5,8,9,10,15,18
+##############################################################################
+BFS_FROM_26:
+reachable_count=9
+ids=1,2,3,5,8,9,10,15,18
 
-## Cyclic graph: data/cyclic_records.csv + data/cyclic.csv (6 papers, 7 edges)
-Edges: 1->2 1->3 2->4 3->4 4->5 5->2 5->6
-Cycle: 2 -> 4 -> 5 -> 2 (so this file breaks the "citing paper is newer" rule on purpose)
-BFS from paper 1:
-  Visit order: 1 2 3 4 5 6
-  Hops: 1 hop: 2 3 | 2 hops: 4 | 3 hops: 5 | 4 hops: 6
-  Reachable set (start excluded): 2 3 4 5 6
-DFS from paper 1:
-  Visit order: 1 2 4 5 6 3
-  (5 sees 2 again but 2 is already visited, so it is skipped; 6 is visited; back up to 1 and then 3)
-Both traversals must stop and visit each paper exactly once, with no endless loop.
+##############################################################################
+# SECTION 3: DFS reachable set from paper id=26 (preorder, file order)
+##############################################################################
+DFS_FROM_26:
+reachable_count=9
+visit_order=26,5,3,10,8,9,18,15,2,1
+
+##############################################################################
+# SECTION 4: Cyclic graph (data/cyclic_records.csv + data/cyclic.csv)
+# 6 papers (1..6), 7 edges: 1->2, 1->3, 2->4, 3->4, 4->5, 5->2, 5->6
+# Cycle: 2 -> 4 -> 5 -> 2
+##############################################################################
+CYCLIC_BFS_FROM_1:
+visit_order=1,2,3,4,5,6
+
+CYCLIC_DFS_FROM_1:
+visit_order=1,2,4,5,6,3
