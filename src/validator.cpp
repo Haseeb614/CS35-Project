@@ -62,7 +62,7 @@ bool edgeIsValid(PaperNode* head, int srcId, int tgtId) {
 // Checks that endpoints exist, weight is between 1 and 10, and no self-citations
 // Prints each invalid edge found and returns the total count of invalid edges
 int checkEdgesFile(const char* edgesFilePath, PaperList* list) {
-    if (edgesFilePath == nullptr) {
+    if (edgesFilePath == nullptr || list == nullptr) {
         return -1;
     }
 
@@ -92,6 +92,8 @@ int checkEdgesFile(const char* edgesFilePath, PaperList* list) {
             line.pop_back();
         }
 
+        trim(line);
+
         // Skip empty lines
         if (line.empty()) {
             continue;
@@ -107,11 +109,12 @@ int checkEdgesFile(const char* edgesFilePath, PaperList* list) {
         }
 
         std::stringstream ss(line);
-        std::string srcStr, tgtStr, weightStr;
+        std::string srcStr, tgtStr, weightStr, extra;
 
         if (!std::getline(ss, srcStr, ',') ||
             !std::getline(ss, tgtStr, ',') ||
-            !std::getline(ss, weightStr, ',')) {
+            !std::getline(ss, weightStr, ',') ||
+            std::getline(ss, extra, ',')) {
             std::cout << "Bad edge: line \"" << line << "\" (malformed CSV format)" << std::endl;
             badEdgesCount++;
             continue;
@@ -126,9 +129,15 @@ int checkEdgesFile(const char* edgesFilePath, PaperList* list) {
         int weight = 0;
 
         try {
-            srcId = std::stoi(srcStr);
-            tgtId = std::stoi(tgtStr);
-            weight = std::stoi(weightStr);
+            std::size_t p1 = 0, p2 = 0, p3 = 0;
+            srcId = std::stoi(srcStr, &p1);
+            tgtId = std::stoi(tgtStr, &p2);
+            weight = std::stoi(weightStr, &p3);
+            if (p1 != srcStr.size() || p2 != tgtStr.size() || p3 != weightStr.size()) {
+                std::cout << "Bad edge: line \"" << line << "\" (non-numeric field)" << std::endl;
+                badEdgesCount++;
+                continue;
+            }
         } catch (...) {
             std::cout << "Bad edge: line \"" << line << "\" (non-numeric field)" << std::endl;
             badEdgesCount++;
