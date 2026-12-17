@@ -6,6 +6,7 @@
 #include "loader.h"
 #include "validator.h"
 #include "feature.h"
+#include "hash.h"
 
 Paper makePaper(int id, const char* title, int year, int citations) {
     Paper p;
@@ -77,9 +78,55 @@ void testDuplicateRejected() {
     list_destroy(list);
 }
 
+// Edge case 4: lookup for a missing ID returns nullptr
+void testMissingIdLookup() {
+    PaperList* list = list_create();
+    HashTable table;
+    hashInit(&table, 10);
+
+    CHECK(list_find(list, 9999) == nullptr, "missing: list_find on empty list returns nullptr");
+    CHECK(hashFind(&table, 9999) == nullptr, "missing: hashFind on empty table returns nullptr");
+
+    list_insert_front(list, makePaper(7, "Only Paper", 2020, 99));
+    buildIndex(&table, list);
+
+    CHECK(list_find(list, 9999) == nullptr, "missing: list_find missing id returns nullptr");
+    CHECK(hashFind(&table, 9999) == nullptr, "missing: hashFind missing id returns nullptr");
+    CHECK(hashFind(&table, 17) == nullptr, "missing: hashFind colliding bucket id returns nullptr");
+
+    hashFree(&table);
+    list_destroy(list);
+}
+
+// Edge case 5: forced hash-table collision (size 10, IDs 5, 15, 25)
+void testForcedHashCollision() {
+    PaperList* list = list_create();
+    list_insert_front(list, makePaper(5, "Paper 5", 2018, 50));
+    list_insert_front(list, makePaper(15, "Paper 15", 2019, 150));
+    list_insert_front(list, makePaper(25, "Paper 25", 2020, 250));
+
+    HashTable table;
+    hashInit(&table, 10);
+    CHECK(buildIndex(&table, list) == 3, "collision: buildIndex inserts all 3 colliding IDs");
+
+    PaperNode* f5 = hashFind(&table, 5);
+    PaperNode* f15 = hashFind(&table, 15);
+    PaperNode* f25 = hashFind(&table, 25);
+
+    CHECK(f5 != nullptr && f5 == list_find(list, 5), "collision: hashFind 5 matches list_find");
+    CHECK(f15 != nullptr && f15 == list_find(list, 15), "collision: hashFind 15 matches list_find");
+    CHECK(f25 != nullptr && f25 == list_find(list, 25), "collision: hashFind 25 matches list_find");
+    CHECK(hashFind(&table, 35) == nullptr, "collision: missing ID 35 in same bucket returns nullptr");
+
+    hashFree(&table);
+    list_destroy(list);
+}
+
 int main() {
     testEmptyDataset();
     testSingleRecord();
     testDuplicateRejected();
+    testMissingIdLookup();
+    testForcedHashCollision();
     TEST_SUMMARY();
 }
