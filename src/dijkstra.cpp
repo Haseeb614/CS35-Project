@@ -8,6 +8,10 @@ bool dijkstraShortestPath(const Graph& g, int srcId, int tgtId, int* outPath,
   outPathLen = 0;
   outCost = -1;
 
+  if (g.n <= 0 || g.adj == nullptr || g.ids == nullptr) {
+    return false;
+  }
+
   int srcIdx = idToIndex(g, srcId);
   int tgtIdx = idToIndex(g, tgtId);
   if (srcIdx < 0 || tgtIdx < 0) {
@@ -48,7 +52,7 @@ bool dijkstraShortestPath(const Graph& g, int srcId, int tgtId, int* outPath,
 
     for (AdjNode* cur = g.adj[u]; cur != nullptr; cur = cur->next) {
       int v = cur->to;
-      if (!visited[v] && cur->weight > 0) {
+      if (!visited[v] && cur->weight > 0 && dist[u] <= INT_MAX - cur->weight) {
         int cand = dist[u] + cur->weight;
         if (cand < dist[v]) {
           dist[v] = cand;
