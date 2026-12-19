@@ -1,6 +1,7 @@
 #include "dijkstra.h"
 
 #include <climits>
+#include <new>
 
 bool dijkstraShortestPath(const Graph& g, int srcId, int tgtId, int* outPath,
                           int maxOut, int& outPathLen, int& outCost) {
@@ -13,9 +14,15 @@ bool dijkstraShortestPath(const Graph& g, int srcId, int tgtId, int* outPath,
     return false;
   }
 
-  int* dist = new int[g.n];
-  bool* visited = new bool[g.n];
-  int* parent = new int[g.n];
+  int* dist = new (std::nothrow) int[g.n];
+  bool* visited = new (std::nothrow) bool[g.n];
+  int* parent = new (std::nothrow) int[g.n];
+  if (dist == nullptr || visited == nullptr || parent == nullptr) {
+    delete[] dist;
+    delete[] visited;
+    delete[] parent;
+    return false;
+  }
 
   for (int i = 0; i < g.n; i++) {
     dist[i] = INT_MAX;
@@ -51,16 +58,34 @@ bool dijkstraShortestPath(const Graph& g, int srcId, int tgtId, int* outPath,
     }
   }
 
-  bool reachable = (dist[tgtIdx] != INT_MAX);
-  if (reachable) {
-    outCost = dist[tgtIdx];
-    (void)outPath;
-    (void)maxOut;
-    (void)parent;
+  if (dist[tgtIdx] == INT_MAX) {
+    delete[] dist;
+    delete[] visited;
+    delete[] parent;
+    return false;
+  }
+
+  outCost = dist[tgtIdx];
+
+  // Reconstruct reverse path into a temporary array, then copy forward.
+  int* rev = new (std::nothrow) int[g.n];
+  if (rev != nullptr) {
+    int len = 0;
+    for (int cur = tgtIdx; cur != -1 && len < g.n; cur = parent[cur]) {
+      rev[len++] = g.ids[cur];
+    }
+    outPathLen = len;
+    if (outPath != nullptr && maxOut > 0) {
+      int limit = (len < maxOut) ? len : maxOut;
+      for (int i = 0; i < limit; i++) {
+        outPath[i] = rev[len - 1 - i];
+      }
+    }
+    delete[] rev;
   }
 
   delete[] dist;
   delete[] visited;
   delete[] parent;
-  return reachable;
+  return true;
 }
