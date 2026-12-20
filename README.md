@@ -76,7 +76,3 @@ Each test file uses `CHECK(condition, "message")` and ends with `TEST_SUMMARY()`
 5. After approval, merge and tell the team.
 6. Only Haseeb (E) edits `Makefile`, `src/main.cpp` and `README.md`.
 7. Tags mark the checkpoints: `checkpoint1`, `checkpoint2`, `checkpoint3`, `final`.
-
-## Reused code and AI use
-
-Any reused lab code, teammate code or AI-tool help is acknowledged in the report, as the course policy requires.
