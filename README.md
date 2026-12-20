@@ -4,7 +4,7 @@ A small C++ console program that loads research papers and their citations, stor
 
 - **Records:** papers (`id, title, year, citations`)
 - **Edges:** directed, `source cites target`, with a weight from 1 to 10
-
+**Demo Vedio** : https://drive.google.com/file/d/1CGxXzigOkMd_ovTu3wkbDGeKUssPFVUx/view?usp=drive_link
 ## Team
 
 | Role | Member | Owns | Branch |
