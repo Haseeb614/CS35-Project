@@ -49,3 +49,10 @@ visit_order=1,2,3,4,5,6
 
 CYCLIC_DFS_FROM_1:
 visit_order=1,2,4,5,6,3
+
+##############################################################################
+# BONUS (Week 17 Optional): Dijkstra Shortest Path (records_sample + edges_sample)
+# Hand-computed weighted routes differing from fewest-hop BFS:
+#   5 -> 2 : BFS fewest-hop = 5 -> 2 (weight 7), Dijkstra = 5 -> 4 -> 2 (weight 5)
+#  13 -> 2 : BFS fewest-hop = 13 -> 5 -> 2 (weight 10), Dijkstra = 13 -> 5 -> 4 -> 2 (weight 8)
+##############################################################################
