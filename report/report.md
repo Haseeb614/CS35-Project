@@ -46,3 +46,8 @@ All binaries compile cleanly under `g++ -Wall -Wextra -I src -I tests` with zero
 - **Lab Code Reuse:** Components 1–4 were built starting from CS-250 lab structures (Lab 3 singly linked list, Lab 4/5 queue & stack, Lab 10 max-heap & merge sort, Lab 13 chained hash table, Lab 14 adjacency-list BFS/DFS) adapted to share the `Paper` / `PaperNode` / `PaperList` types.
 - **Teammate Collaboration:** Roles followed the kickoff split in `docs/PLAN.md` (with Khizar also assisting Nouman's `loader.cpp` and Ahsan's `records.csv`/`edges.csv` updates during Weeks 12–13 integration).
 - **AI Tool Usage:** AI assistance was used within course policy (§11) for syntax lookup, boilerplate, test-case structuring, and debugging/review; every member reviewed and can explain and live-modify their component in the viva.
+
+---
+
+## 7. Optional Bonus Work (Week 17 — Capped at <= +5 Marks)
+- **Dijkstra Shortest Path (`src/dijkstra.h/.cpp`, `tests/test_dijkstra.cpp`):** Implemented on `bonus-dijkstra` branched from `final` using plain $O(V^2)$ arrays (`dist[]`, `visited[]`, `parent[]`, no heap, no STL containers). Verified on `data/records_sample.csv` + `data/edges_sample.csv`, where Dijkstra selects lower-weight multi-hop paths (`5 -> 4 -> 2`, weight `5` vs. BFS `5 -> 2`, weight `7`; and `13 -> 5 -> 4 -> 2`, weight `8` vs. BFS `13 -> 5 -> 2`, weight `10`).
